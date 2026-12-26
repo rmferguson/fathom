@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from "fs";
 import * as path from "path";
 import { execSync } from "child_process";
 import { Command } from "commander";
@@ -215,7 +216,9 @@ export function parseCount(value: string | undefined, defaultValue: number): num
   return n;
 }
 
-const { version: pkgVersion } = require("../../package.json") as { version: string };
+const { version: pkgVersion } = JSON.parse(
+  readFileSync(path.join(__dirname, "../../package.json"), "utf8")
+) as { version: string };
 
 const program = new Command();
 
