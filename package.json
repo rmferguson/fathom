@@ -18,6 +18,7 @@
     "prepublishOnly": "npm run build",
     "dev": "tsx src/cli/index.ts",
     "install-hooks": "tsx scripts/install.ts",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.ts\"",
@@ -27,10 +28,13 @@
     "commander": "^12.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.2",
+    "eslint": "^10.17.0",
     "prettier": "^3.8.3",
     "tsx": "^4.0.0",
     "typescript": "^5.0.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.5"
   },
   "engines": {
